@@ -1,25 +1,96 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Películas por ver</title>
-  <script src="app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis películas por ver</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
+
 <body>
-  <h1>Películas por ver</h1>
 
-  <form id="formulario-pelicula">
-    <label for="titulo-pelicula">Título:</label>
-    <input id="titulo-pelicula" type="text" placeholder="Ej. El viaje de Chihiro" required>
+    <main class="contenedor">
 
-    <label for="director-pelicula">Director:</label>
-    <input id="director-pelicula" type="text" placeholder="Ej. Hayao Miyazaki" required>
+        <header class="encabezado">
+            <h1>Mis películas por ver</h1>
+            <p>Organiza las películas que quieres disfrutar.</p>
+        </header>
 
-    <button id="btn-guardar" type="submit">Agregar</button>
-    <button id="btn-cancelar" type="button" hidden>Cancelar edición</button>
-  </form>
+        <section class="tarjeta">
 
-  <ul id="lista-peliculas"></ul>
+            <h2>Agregar película</h2>
+
+            <form id="formulario-pelicula">
+
+                <div class="campo">
+                    <label for="titulo-pelicula">Título de la película</label>
+
+                    <input
+                        id="titulo-pelicula"
+                        type="text"
+                        placeholder="Ej. El viaje de Chihiro"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="director-pelicula">Director</label>
+
+                    <input
+                        id="director-pelicula"
+                        type="text"
+                        placeholder="Ej. Hayao Miyazaki"
+                        required
+                    >
+                </div>
+
+                <div class="acciones-formulario">
+
+                    <button id="btn-guardar" type="submit">
+                        Agregar película
+                    </button>
+
+                    <button id="btn-cancelar" type="button" hidden>
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="tarjeta">
+
+            <div class="titulo-lista">
+                <h2>Mi lista</h2>
+                <span id="contador">0 películas</span>
+            </div>
+
+            <ul id="lista-peliculas"></ul>
+
+            <p id="mensaje-vacio">
+                Todavía no tienes películas agregadas.
+            </p>
+
+        </section>
+
+        <div id="mensaje" class="mensaje" role="status"
+            aria-live="polite" aria-atomic="true">
+        </div>
+
+        <div id="confirmacion-deshacer" class="deshacer" hidden>
+            <span id="texto-deshacer"></span>
+            <button id="btn-deshacer" type="button">
+                Deshacer
+            </button>
+        </div>
+
+    </main>
+
 </body>
 </html>
